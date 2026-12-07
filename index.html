@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avis Alpes · Plus d'avis Google pour les artisans et commerces d'Annecy</title>
+<meta name="description" content="Avis Alpes aide les artisans et commerces d'Annecy et des environs à obtenir plus d'avis Google de leurs vrais clients. Essai gratuit de 2 semaines, sans engagement et sans carte bancaire.">
+<meta name="theme-color" content="#0d3a57">
+<meta property="og:title" content="Avis Alpes · Vos clients sont contents. Montrez-le sur Google.">
+<meta property="og:description" content="Nous demandons un avis Google à chacun de vos clients, au bon moment. Essai gratuit de 2 semaines, sans engagement.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3a57'/%3E%3Cpath d='M8 46 L24 22 L33 34 L40 25 L56 46 Z' fill='%23ffffff'/%3E%3Cpath d='M8 50 Q20 45 32 50 T56 50' stroke='%232ba3cf' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --lac-fonce: #0d3a57;
+    --lac: #1b7fa8;
+    --lac-vif: #2ba3cf;
+    --lac-pale: #e9f5f9;
+    --vert: #3b9a5e;
+    --vert-pale: #e8f5ec;
+    --neige: #ffffff;
+    --texte: #1d2b36;
+    --texte-doux: #4a5c6a;
+    --bord: #d7e4eb;
+    --rayon: 16px;
+    --ombre: 0 6px 24px rgba(13, 58, 87, 0.08);
+    --largeur: 1080px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--neige);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--lac); }
+  a:hover { color: var(--lac-fonce); }
+
+  .conteneur { width: 100%; max-width: var(--largeur); margin: 0 auto; padding: 0 20px; }
+
+  h1, h2, h3 { line-height: 1.2; color: var(--lac-fonce); margin: 0 0 0.5em; }
+  h1 { font-size: clamp(2rem, 7vw, 3.3rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+
+  .sur-titre {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vert);
+    margin-bottom: 0.6rem;
+  }
+
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.8rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--vert);
+    color: var(--neige);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(59, 154, 94, 0.3);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .bouton:hover { background: #2f8450; color: var(--neige); transform: translateY(-1px); }
+  .bouton:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--lac-vif);
+    outline-offset: 3px;
+  }
+  .bouton[disabled] { opacity: 0.7; cursor: wait; transform: none; }
+
+  /* En tête */
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bord);
+  }
+  .entete .conteneur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--lac-fonce);
+    text-decoration: none;
+  }
+  .logo svg { width: 34px; height: 34px; }
+  .nav { display: none; gap: 1.5rem; }
+  .nav a { color: var(--texte-doux); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .nav a:hover { color: var(--lac-fonce); }
+  .entete .bouton { min-height: 42px; padding: 0.5rem 1.1rem; font-size: 0.95rem; box-shadow: none; }
+  @media (min-width: 860px) { .nav { display: flex; } }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #dff1f8 0%, #f4fafc 55%, var(--neige) 100%);
+    padding: 56px 0 0;
+  }
+  .hero-contenu { position: relative; z-index: 1; max-width: 720px; }
+  .hero p.sous-titre { font-size: 1.15rem; color: var(--texte-doux); max-width: 600px; }
+  .hero .actions { margin: 1.6rem 0 0.9rem; }
+  .garanties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    color: var(--texte-doux);
+  }
+  .garanties li { display: flex; align-items: center; gap: 0.4rem; }
+  .garanties svg { width: 18px; height: 18px; flex: none; }
+  .paysage { margin-top: 40px; width: 100%; height: auto; }
+
+  .metiers {
+    background: var(--lac-fonce);
+    color: #d8ecf4;
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.98rem;
+  }
+  .metiers strong { color: var(--neige); }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .intro { max-width: 680px; margin-bottom: 2.2rem; }
+  .intro p { color: var(--texte-doux); font-size: 1.08rem; }
+
+  .grille { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grille.deux { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .grille.trois { grid-template-columns: repeat(3, 1fr); } }
+
+  .carte {
+    background: var(--neige);
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    padding: 24px;
+    box-shadow: var(--ombre);
+  }
+  .carte p { color: var(--texte-doux); margin: 0; }
+  .icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--lac-pale);
+    color: var(--lac);
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+  }
+  .icone svg { width: 24px; height: 24px; }
+
+  /* Étapes */
+  .fond-lac { background: var(--lac-pale); }
+  .etapes { counter-reset: etape; list-style: none; padding: 0; margin: 0; }
+  .etape { position: relative; padding-top: 58px; }
+  .etape::before {
+    counter-increment: etape;
+    content: counter(etape);
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--lac);
+    color: var(--neige);
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: grid;
+    place-items: center;
+  }
+  .etape { padding: 76px 24px 24px; }
+
+  .exemple {
+    margin-top: 28px;
+    display: grid;
+    gap: 18px;
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) { .exemple { grid-template-columns: 1fr 1fr; } }
+  .bulle {
+    background: var(--neige);
+    border: 1px solid var(--bord);
+    border-radius: 20px 20px 20px 6px;
+    padding: 18px 20px;
+    box-shadow: var(--ombre);
+    font-size: 0.98rem;
+  }
+  .bulle .etiquette { display: block; font-size: 0.8rem; font-weight: 700; color: var(--lac); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .bulle .lien-factice { color: var(--lac); text-decoration: underline; word-break: break-all; }
+  .exemple p.note { color: var(--texte-doux); margin: 0; }
+
+  /* Engagements */
+  .engagement { display: flex; gap: 16px; align-items: flex-start; }
+  .engagement .coche {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--vert-pale);
+    color: var(--vert);
+    display: grid;
+    place-items: center;
+  }
+  .engagement .coche svg { width: 22px; height: 22px; }
+  .regles {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--vert);
+    background: var(--vert-pale);
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+  }
+  .regles p { margin: 0; }
+
+  /* FAQ */
+  .faq { max-width: 760px; }
+  details {
+    background: var(--neige);
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    margin-bottom: 12px;
+    box-shadow: var(--ombre);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 56px 18px 22px;
+    font-weight: 700;
+    color: var(--lac-fonce);
+    position: relative;
+    border-radius: var(--rayon);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--lac);
+  }
+  details[open] summary::after { content: "×"; }
+  details .reponse { padding: 0 22px 18px; color: var(--texte-doux); }
+  details .reponse p:last-child { margin-bottom: 0; }
+
+  /* Contact */
+  .contact { background: linear-gradient(180deg, var(--lac-fonce) 0%, #0f4a6e 100%); color: #d8ecf4; }
+  .contact h2 { color: var(--neige); }
+  .contact .intro p { color: #c4dfea; }
+  .contact-grille { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .contact-grille { grid-template-columns: 5fr 7fr; align-items: start; } }
+  .contact .points { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .contact .points li { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .contact .points svg { width: 20px; height: 20px; color: #7fd3a0; flex: none; }
+  .ecrire { font-size: 1.05rem; }
+  .ecrire a { color: var(--neige); font-weight: 700; word-break: break-word; }
+  .ecrire a:hover { color: #bfe6f5; }
+
+  form.formulaire {
+    background: var(--neige);
+    color: var(--texte);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  }
+  .champ { margin-bottom: 16px; }
+  .champs-duo { display: grid; gap: 0 16px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .champs-duo { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+  label .facultatif { font-weight: 400; color: var(--texte-doux); }
+  input, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px; /* évite le zoom automatique sur iPhone */
+    color: var(--texte);
+    padding: 12px 14px;
+    min-height: 48px;
+    border: 1.5px solid var(--bord);
+    border-radius: 12px;
+    background: #fbfdfe;
+  }
+  input:focus, textarea:focus { border-color: var(--lac); background: var(--neige); }
+  textarea { min-height: 110px; resize: vertical; }
+  .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .formulaire .bouton { width: 100%; margin-top: 4px; }
+  .mention-form { font-size: 0.85rem; color: var(--texte-doux); margin: 12px 0 0; }
+  .statut { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-weight: 600; }
+  .statut.ok { display: block; background: var(--vert-pale); color: #23683d; }
+  .statut.erreur { display: block; background: #fdecec; color: #9b2c2c; }
+
+  /* Mentions légales */
+  .mentions { background: #f6f9fb; padding: 56px 0; font-size: 0.95rem; }
+  .mentions h2 { font-size: 1.5rem; }
+  .mentions h3 { font-size: 1.05rem; margin-top: 1.6em; }
+  .mentions dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 2px 16px; }
+  @media (min-width: 640px) { .mentions dl { grid-template-columns: 220px 1fr; } }
+  .mentions dt { font-weight: 600; color: var(--lac-fonce); }
+  .mentions dd { margin: 0 0 10px; color: var(--texte-doux); }
+  .a-completer { background: #fff4d6; color: #7a5b00; padding: 0 4px; border-radius: 4px; }
+
+  /* Pied de page */
+  .pied { background: var(--lac-fonce); color: #b9d6e3; padding: 28px 0; font-size: 0.92rem; }
+  .pied .conteneur { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+  .pied a { color: var(--neige); }
+  .pied nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="logo" href="#haut" aria-label="Avis Alpes, retour en haut de page">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d3a57"/><path d="M8 46 L24 22 L33 34 L40 25 L56 46 Z" fill="#fff"/><path d="M8 50 Q20 45 32 50 T56 50" stroke="#2ba3cf" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      Avis Alpes
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#pourquoi">Pourquoi</a>
+      <a href="#fonctionnement">Comment ça marche</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="bouton" href="#contact">Essai gratuit</a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="conteneur hero-contenu">
+      <span class="sur-titre">Artisans et commerces d'Annecy et des environs</span>
+      <h1>Vos clients sont contents. Montrez-le sur Google.</h1>
+      <p class="sous-titre">Nous demandons un avis Google à chacun de vos clients, au bon moment, avec le lien direct vers votre fiche. Vous, vous continuez votre métier.</p>
+      <div class="actions">
+        <a class="bouton" href="#contact">Essayer gratuitement 2 semaines</a>
+      </div>
+      <ul class="garanties">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3b9a5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans engagement</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3b9a5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans carte bancaire</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3b9a5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 minutes par semaine</li>
+      </ul>
+    </div>
+    <svg class="paysage" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 L140 70 L230 120 L360 30 L470 110 L560 75 L690 140 L820 50 L930 115 L1040 65 L1160 125 L1290 45 L1440 120 L1440 220 L0 220 Z" fill="#b9dcea"/>
+      <path d="M360 30 L395 55 L375 58 L350 50 Z M820 50 L852 72 L830 74 L808 66 Z M1290 45 L1322 68 L1300 70 L1278 62 Z" fill="#ffffff"/>
+      <path d="M0 175 L180 115 L300 160 L430 100 L560 150 L700 95 L840 155 L980 110 L1120 160 L1260 105 L1440 160 L1440 220 L0 220 Z" fill="#5fae7d"/>
+      <path d="M0 185 C240 172 480 198 720 186 C960 174 1200 198 1440 184 L1440 220 L0 220 Z" fill="#1b7fa8"/>
+      <path d="M0 200 C260 192 520 210 760 202 C1000 194 1220 210 1440 200 L1440 220 L0 220 Z" fill="#0d3a57"/>
+    </svg>
+  </div>
+
+  <div class="metiers">
+    <div class="conteneur">
+      Pour les <strong>électriciens, peintres, paysagistes, chauffagistes, entreprises de nettoyage, coiffeurs, garages</strong> et tous les pros du coin.
+    </div>
+  </div>
+
+  <!-- Pourquoi -->
+  <section id="pourquoi">
+    <div class="conteneur">
+      <div class="intro">
+        <span class="sur-titre">Pourquoi les avis comptent</span>
+        <h2>Avant de vous appeler, on regarde votre fiche Google</h2>
+        <p>Quand quelqu'un cherche un artisan ou un commerce près de chez lui, sa première impression se fait souvent sur Google, bien avant le premier coup de fil.</p>
+      </div>
+      <div class="grille deux">
+        <article class="carte">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>Plus visible sur Google Maps</h3>
+          <p>Quand on tape « électricien Annecy » ou « coiffeur près de moi », Google affiche une carte avec quelques entreprises. Selon Google, les avis font partie des éléments pris en compte pour ce classement local.</p>
+        </article>
+        <article class="carte">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10c-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2l4-4"/></svg></div>
+          <h3>Plus de confiance</h3>
+          <p>Un client qui ne vous connaît pas encore se fait une idée en lisant ce que d'autres disent de votre travail. Des avis détaillés et récents rassurent bien plus qu'une belle vitrine.</p>
+        </article>
+        <article class="carte">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Le bouche à oreille, en ligne</h3>
+          <p>Vos clients satisfaits parlent déjà de vous à leurs proches. Un avis Google, c'est la même recommandation, lisible par tous ceux qui cherchent un professionnel dans le secteur.</p>
+        </article>
+        <article class="carte">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Le vrai problème&nbsp;: on oublie</h3>
+          <p>Un client content ne pense pas toujours à laisser un avis, et vous n'avez pas le temps de relancer chacun. C'est exactement ce dont nous nous occupons.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section id="fonctionnement" class="fond-lac">
+    <div class="conteneur">
+      <div class="intro">
+        <span class="sur-titre">Comment ça marche</span>
+        <h2>Trois étapes, et vous n'avez presque rien à faire</h2>
+      </div>
+      <ol class="etapes grille trois">
+        <li class="carte etape">
+          <h3>Vous nous transmettez le contact</h3>
+          <p>Après chaque intervention, vous nous envoyez le prénom du client et son téléphone ou son email. C'est tout ce qu'il nous faut.</p>
+        </li>
+        <li class="carte etape">
+          <h3>Nous demandons l'avis</h3>
+          <p>Nous envoyons à votre client un court message avec le lien direct vers votre fiche Google, puis une relance quelques jours plus tard. Pas plus.</p>
+        </li>
+        <li class="carte etape">
+          <h3>Vous suivez les résultats</h3>
+          <p>Chaque mois, vous recevez un petit bilan&nbsp;: le nombre d'avis sur votre fiche avant et après. Simple et clair.</p>
+        </li>
+      </ol>
+
+      <div class="exemple">
+        <div class="bulle">
+          <span class="etiquette">Exemple de message</span>
+          Bonjour [Prénom], merci d'avoir fait appel à [votre entreprise]. Si vous êtes satisfait, un avis sur Google nous aiderait beaucoup, cela prend une minute&nbsp;: <span class="lien-factice">[lien vers votre fiche Google]</span>. Bonne journée&nbsp;!
+        </div>
+        <p class="note">Un message court, poli, à votre nom. Votre client clique sur le lien, arrive directement sur votre fiche et écrit son avis librement, depuis son propre compte Google.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagements -->
+  <section id="engagements">
+    <div class="conteneur">
+      <div class="intro">
+        <span class="sur-titre">Nos engagements</span>
+        <h2>Des avis authentiques, rien d'autre</h2>
+        <p>Votre réputation vaut plus qu'un raccourci. Voici ce que nous faisons, et ce que nous ne ferons jamais.</p>
+      </div>
+      <div class="grille deux">
+        <div class="carte engagement">
+          <div class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div>
+            <h3>Uniquement de vrais clients</h3>
+            <p>Nous contactons seulement les personnes que vous nous transmettez, après une intervention réellement effectuée.</p>
+          </div>
+        </div>
+        <div class="carte engagement">
+          <div class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div>
+            <h3>Tous vos clients, sans tri</h3>
+            <p>Nous sollicitons chaque client, pas seulement ceux qui semblent contents. Chacun reste libre de laisser l'avis qu'il souhaite, ou de ne rien laisser.</p>
+          </div>
+        </div>
+        <div class="carte engagement">
+          <div class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div>
+            <h3>Aucune récompense</h3>
+            <p>Pas de remise, pas de cadeau, pas de tirage au sort en échange d'un avis.</p>
+          </div>
+        </div>
+        <div class="carte engagement">
+          <div class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div>
+            <h3>Jamais de faux avis</h3>
+            <p>Nous ne rédigeons, ne publions et n'achetons aucun avis. Chaque avis est écrit par votre client, depuis son propre compte Google.</p>
+          </div>
+        </div>
+      </div>
+      <div class="regles">
+        <p><strong>Ce sont les règles de Google.</strong> Les respecter protège votre fiche&nbsp;: Google peut supprimer les avis qui ne les suivent pas et sanctionner les entreprises concernées.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="fond-lac">
+    <div class="conteneur faq">
+      <div class="intro">
+        <span class="sur-titre">Questions fréquentes</span>
+        <h2>Ce qu'on nous demande souvent</h2>
+      </div>
+      <details>
+        <summary>Combien de temps ça me prend&nbsp;?</summary>
+        <div class="reponse"><p>Environ 2 minutes par semaine&nbsp;: le temps de nous envoyer les coordonnées de vos derniers clients. Nous nous occupons du reste.</p></div>
+      </details>
+      <details>
+        <summary>Que deviennent les données de mes clients&nbsp;?</summary>
+        <div class="reponse"><p>Elles servent uniquement à envoyer la demande d'avis et la relance. Elles ne sont jamais revendues. Si vous arrêtez à la fin de l'essai, elles sont supprimées.</p></div>
+      </details>
+      <details>
+        <summary>Je peux arrêter quand je veux&nbsp;?</summary>
+        <div class="reponse"><p>Oui. L'essai de deux semaines est sans engagement et sans carte bancaire, et vous restez libre d'arrêter à tout moment.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="conteneur contact-grille">
+      <div>
+        <div class="intro">
+          <span class="sur-titre" style="color:#7fd3a0">Essai gratuit</span>
+          <h2>Essayez pendant 2 semaines, gratuitement</h2>
+          <p>Laissez vos coordonnées, nous revenons vers vous pour mettre l'essai en place avec vous.</p>
+        </div>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans engagement</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans carte bancaire</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vous arrêtez quand vous voulez</li>
+        </ul>
+        <p class="ecrire"><a href="mailto:avisalpes@gmail.com">Écrivez-nous&nbsp;: avisalpes@gmail.com</a></p>
+      </div>
+
+      <!-- Formulaire Formspree « Avis Alpes - Contact site », envoi vers avisalpes@gmail.com -->
+      <form class="formulaire" id="formulaire" action="https://formspree.io/f/xaejnnkk" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle demande d'essai Avis Alpes">
+        <div class="piege" aria-hidden="true">
+          <label for="gotcha">Ne pas remplir</label>
+          <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="champs-duo">
+          <div class="champ">
+            <label for="entreprise">Nom de l'entreprise</label>
+            <input type="text" id="entreprise" name="entreprise" autocomplete="organization" required>
+          </div>
+          <div class="champ">
+            <label for="metier">Métier</label>
+            <input type="text" id="metier" name="metier" list="liste-metiers" placeholder="Ex. électricien, coiffeur…" required>
+            <datalist id="liste-metiers">
+              <option value="Électricien">
+              <option value="Peintre">
+              <option value="Paysagiste">
+              <option value="Chauffagiste">
+              <option value="Plombier">
+              <option value="Entreprise de nettoyage">
+              <option value="Coiffeur">
+              <option value="Garage">
+            </datalist>
+          </div>
+        </div>
+        <div class="champs-duo">
+          <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="champ">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="message">Message <span class="facultatif">(facultatif)</span></label>
+          <textarea id="message" name="message" placeholder="Une question, un créneau pour vous rappeler…"></textarea>
+        </div>
+
+        <button type="submit" class="bouton" id="envoyer">Démarrer mon essai gratuit</button>
+        <p class="mention-form">Vos informations servent uniquement à répondre à votre demande. Voir les <a href="#mentions">mentions légales</a>.</p>
+        <div class="statut" id="statut" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Mentions légales -->
+  <section id="mentions" class="mentions">
+    <div class="conteneur">
+      <h2>Mentions légales</h2>
+
+      <h3>Éditeur du site</h3>
+      <dl>
+        <dt>Nom ou raison sociale</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Statut juridique</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Adresse</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>SIREN / SIRET</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Numéro de TVA</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Email</dt><dd><a href="mailto:avisalpes@gmail.com">avisalpes@gmail.com</a></dd>
+        <dt>Téléphone</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Directeur de la publication</dt><dd><span class="a-completer">[à compléter]</span></dd>
+      </dl>
+
+      <h3>Hébergement</h3>
+      <dl>
+        <dt>Hébergeur</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Adresse de l'hébergeur</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Contact de l'hébergeur</dt><dd><span class="a-completer">[à compléter]</span></dd>
+      </dl>
+
+      <h3>Données personnelles</h3>
+      <dl>
+        <dt>Responsable du traitement</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Données collectées</dt><dd>Nom de l'entreprise, métier, téléphone, email et message saisis dans le formulaire de contact.</dd>
+        <dt>Finalité</dt><dd>Répondre aux demandes de contact et d'essai.</dd>
+        <dt>Prestataire du formulaire</dt><dd>Formspree, qui transmet les messages par email. <span class="a-completer">[à compléter&nbsp;: vérifier et préciser]</span></dd>
+        <dt>Durée de conservation</dt><dd><span class="a-completer">[à compléter]</span></dd>
+        <dt>Vos droits</dt><dd>Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:avisalpes@gmail.com">avisalpes@gmail.com</a>. <span class="a-completer">[à compléter si besoin]</span></dd>
+      </dl>
+
+      <h3>Cookies</h3>
+      <p>Ce site n'utilise aucun outil de mesure d'audience ni cookie publicitaire. <span class="a-completer">[à compléter si cela change]</span></p>
+
+      <h3>Marques</h3>
+      <p>Google et Google Maps sont des marques de Google LLC. Avis Alpes est un service indépendant, sans lien avec Google.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <span>© 2026 Avis Alpes · Annecy et environs</span>
+    <nav aria-label="Liens de pied de page">
+      <a href="#mentions">Mentions légales</a>
+      <a href="mailto:avisalpes@gmail.com">avisalpes@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('formulaire');
+    var statut = document.getElementById('statut');
+    var bouton = document.getElementById('envoyer');
+    if (!form || !window.fetch || !window.FormData) return; // sans JavaScript, envoi classique
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statut.className = 'statut';
+      statut.textContent = '';
+
+      if (form.action.indexOf('VOTRE_ID_FORMSPREE') !== -1) {
+        statut.className = 'statut erreur';
+        statut.textContent = "Le formulaire n'est pas encore relié. Écrivez directement à avisalpes@gmail.com.";
+        return;
+      }
+
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi en cours…';
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (reponse) {
+        if (reponse.ok) {
+          form.reset();
+          statut.className = 'statut ok';
+          statut.textContent = 'Merci ! Votre demande est bien envoyée, nous revenons vers vous rapidement.';
+        } else {
+          throw new Error('envoi');
+        }
+      }).catch(function () {
+        statut.className = 'statut erreur';
+        statut.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à avisalpes@gmail.com.";
+      }).then(function () {
+        bouton.disabled = false;
+        bouton.textContent = 'Démarrer mon essai gratuit';
+      });
+    });
+  })();
+</script>
+</body>
+</html>
