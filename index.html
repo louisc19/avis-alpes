@@ -290,6 +290,16 @@
   .contact .points { list-style: none; padding: 0; margin: 0 0 1.5rem; }
   .contact .points li { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
   .contact .points svg { width: 20px; height: 20px; color: #7fd3a0; flex: none; }
+  .tarif {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--rayon);
+    padding: 16px 18px;
+    margin: 0 0 1.5rem;
+  }
+  .tarif p { margin: 0; color: #d8ecf4; }
+  .tarif p + p { margin-top: 6px; font-size: 0.9rem; color: #b9d6e3; }
+  .tarif strong { color: var(--neige); }
   .ecrire { font-size: 1.05rem; }
   .ecrire a { color: var(--neige); font-weight: 700; word-break: break-word; }
   .ecrire a:hover { color: #bfe6f5; }
@@ -521,6 +531,10 @@
         <summary>Je peux arrêter quand je veux&nbsp;?</summary>
         <div class="reponse"><p>Oui. L'essai de deux semaines est sans engagement et sans carte bancaire, et vous restez libre d'arrêter à tout moment.</p></div>
       </details>
+      <details>
+        <summary>Combien ça coûte après l'essai&nbsp;?</summary>
+        <div class="reponse"><p>Après l'essai de deux semaines&nbsp;: <strong>79&nbsp;€&nbsp;HT par mois</strong>, sans engagement.</p><p>Ce tarif est indicatif et vous est confirmé avant la fin de l'essai. Vous restez libre de ne pas continuer.</p></div>
+      </details>
     </div>
   </section>
 
@@ -538,6 +552,10 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans carte bancaire</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vous arrêtez quand vous voulez</li>
         </ul>
+        <div class="tarif">
+          <p>Après l'essai de deux semaines&nbsp;: <strong>79&nbsp;€&nbsp;HT par mois</strong>, sans engagement.</p>
+          <p>Ce tarif est indicatif et vous est confirmé avant la fin de l'essai. Vous restez libre de ne pas continuer.</p>
+        </div>
         <p class="ecrire"><a href="mailto:avisalpes@gmail.com">Écrivez-nous&nbsp;: avisalpes@gmail.com</a></p>
       </div>
 
