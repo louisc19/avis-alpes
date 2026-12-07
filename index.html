@@ -84,7 +84,7 @@
     transition: transform 0.15s ease, background 0.15s ease;
   }
   .bouton:hover { background: #2f8450; color: var(--neige); transform: translateY(-1px); }
-  .bouton:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
+  .bouton:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
     outline: 3px solid var(--lac-vif);
     outline-offset: 3px;
   }
@@ -316,7 +316,7 @@
   @media (min-width: 560px) { .champs-duo { grid-template-columns: 1fr 1fr; } }
   label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
   label .facultatif { font-weight: 400; color: var(--texte-doux); }
-  input, textarea {
+  input, textarea, select {
     width: 100%;
     font: inherit;
     font-size: 16px; /* évite le zoom automatique sur iPhone */
@@ -327,7 +327,19 @@
     border-radius: 12px;
     background: #fbfdfe;
   }
-  input:focus, textarea:focus { border-color: var(--lac); background: var(--neige); }
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b7fa8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+    padding-right: 42px;
+    cursor: pointer;
+  }
+  select:invalid { color: #7d8c97; }
+  select option { color: var(--texte); }
+  input:focus, textarea:focus, select:focus { border-color: var(--lac); background: var(--neige); }
   textarea { min-height: 110px; resize: vertical; }
   .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .formulaire .bouton { width: 100%; margin-top: 4px; }
@@ -574,18 +586,23 @@
           </div>
           <div class="champ">
             <label for="metier">Métier</label>
-            <input type="text" id="metier" name="metier" list="liste-metiers" placeholder="Ex. électricien, coiffeur…" required>
-            <datalist id="liste-metiers">
-              <option value="Électricien">
-              <option value="Peintre">
-              <option value="Paysagiste">
-              <option value="Chauffagiste">
-              <option value="Plombier">
-              <option value="Entreprise de nettoyage">
-              <option value="Coiffeur">
-              <option value="Garage">
-            </datalist>
+            <select id="metier" name="metier" required>
+              <option value="" disabled selected>Choisissez votre métier</option>
+              <option>Électricien</option>
+              <option>Peintre</option>
+              <option>Paysagiste</option>
+              <option>Chauffagiste</option>
+              <option>Plombier</option>
+              <option>Entreprise de nettoyage</option>
+              <option>Coiffeur</option>
+              <option>Garage</option>
+              <option value="Autre">Autre</option>
+            </select>
           </div>
+        </div>
+        <div class="champ" id="champ-autre" hidden>
+          <label for="metier_autre">Précisez votre métier</label>
+          <input type="text" id="metier_autre" name="metier_autre" placeholder="Ex. menuisier, carreleur, fleuriste…">
         </div>
         <div class="champs-duo">
           <div class="champ">
@@ -622,6 +639,22 @@
 </footer>
 
 <script>
+  (function () {
+    var metier = document.getElementById('metier');
+    var bloc = document.getElementById('champ-autre');
+    var autre = document.getElementById('metier_autre');
+    if (!metier || !bloc || !autre) return;
+    function maj() {
+      var estAutre = metier.value === 'Autre';
+      bloc.hidden = !estAutre;
+      autre.required = estAutre;
+      if (!estAutre) autre.value = '';
+    }
+    metier.addEventListener('change', maj);
+    metier.form.addEventListener('reset', function () { setTimeout(maj, 0); });
+    maj();
+  })();
+
   (function () {
     var form = document.getElementById('formulaire');
     var statut = document.getElementById('statut');
